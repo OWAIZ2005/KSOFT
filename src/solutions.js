@@ -135,11 +135,36 @@ export const solutions = [
     ],
   },
   {
+    slug: 'managed-security', group: DIGITAL, name: 'Managed Security Services', tagline: 'SOC, MDR and SIEM as a Service',
+    title: 'Monitoring by people who do it every day',
+    summary: 'SOC, MDR and SIEM as a Service.',
+    intro: ['Effective monitoring needs expert skills and resources, which we provide reliably and cost-effectively. Our managed SIEM collects event logs, correlates events and incidents across systems and networks, and alerts you.'],
+    related: ['digital-security'],
+  },
+  {
+    slug: 'vulnerability-assessment-penetration-testing', group: DIGITAL, name: 'Vulnerability Assessment and Penetration Testing', tagline: 'Find weaknesses before attackers do',
+    title: 'Vulnerability assessment and penetration testing',
+    summary: 'Identify, rank and safely exploit weaknesses.',
+    intro: [
+      'Vulnerability assessment identifies technical, procedural and configuration weaknesses. Penetration testing tries to exploit them to measure real-world impact, so you can prioritise risks and their treatment.',
+      'K-Soft reports each vulnerability found, how it was exploited, its risk rating, and guidance and references to reduce it, and tests whether your controls block or prevent attacks.',
+      'Where other assessments rely on automated scans, our security testing uses real-world attack techniques and finds risks that tools often miss.',
+    ],
+    related: ['digital-security'],
+  },
+  {
+    slug: 'secure-configuration-audit', group: DIGITAL, name: 'Secure Configuration Audit (SCA)', tagline: 'Reduce your attack surface',
+    title: 'Secure configuration audit',
+    summary: 'Servers and devices checked against secure baselines.',
+    intro: ['A technical assessment of server and device configuration to reduce attack surfaces, benchmarking operating systems and devices against secure baselines from the manufacturer, SCAP or CIS.'],
+    related: ['digital-security'],
+  },
+  {
     slug: 'analytics-and-applications', group: MORE, name: 'Analytics and Application Software', tagline: 'Unlocking potential through application solutions',
     title: 'Where innovation meets implementation',
     summary: 'Northwest Analytics, Camo, sendQuick, Kale, GraphOn and Spirion.',
     intro: [],
-    figure: ['applications-banner', 'Partner logos: Kale Logistics, sendQuick, Omni Clouds and Camo Analytics.'],
+    logoRow: [['kale', 'Kale Logistics'], ['sendquick', 'sendQuick'], ['omniclouds', 'OmniClouds'], ['camo', 'Camo Analytics']],
     products: [
       { name: 'Northwest Analytics (NWA)', logo: 'nwa', text: ['Data analytics, statistical process control and continuous process improvement software. K-Soft partners with NWA (USA) for quality analysis, from single-user SPC to a full quality information system.', 'It monitors critical process outputs and control inputs across multiple plants in real time, in one format, with control charts, cause and effect charts, histograms, Pareto and scatter analysis, check sheets and stratification diagrams.'],
         list: { name: 'NWA offerings, as listed on the site', items: ['Data discovery', 'Data classification', 'Data life cycle management', 'Data loss prevention with an executive dashboard'] } },
@@ -193,7 +218,7 @@ export const solutions = [
       "MISTRAS's portfolio includes pipeline integrity software from New Century Software, which combines innovative software with deep pipeline expertise to serve the oil and gas pipeline industry.",
       'Flexible software, data expertise and pipeline experience help organisations manage integrity and meet regulatory requirements for safety and reliability.',
     ],
-    logo: 'newcentury', figure: ['pipeline', 'A pipeline running through open country.'],
+    logo: 'newcentury', figure: ['pipeline', 'A pipeline running through open country.'], figureSmall: true,
     related: ['plant-condition'],
   },
   {

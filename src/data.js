@@ -15,15 +15,11 @@ export const figures = [
 import { groups, solutions } from './solutions.js';
 
 const link = (s) => ({ label: s.name, href: `/solutions/${s.slug}` });
-// Menu columns as on the current site. Digital security is one page with three menu entries.
+// Menu columns as on the current site. The digital security overview is reached from each of its pages.
 export const solutionMenu = [
   { group: groups[0], links: solutions.filter((s) => s.group === groups[0]).map(link) },
   { group: groups[1], links: solutions.filter((s) => s.group === groups[1]).map(link) },
-  { group: groups[2], links: [
-    { label: 'Managed Security Services', href: '/solutions/digital-security#managed' },
-    { label: 'Vulnerability Assessment and Penetration Testing', href: '/solutions/digital-security#vapt' },
-    { label: 'Secure Configuration Audit (SCA)', href: '/solutions/digital-security#sca' },
-  ] },
+  { group: groups[2], links: solutions.filter((s) => s.group === groups[2] && s.slug !== 'digital-security').map(link) },
   { group: groups[3], links: solutions.filter((s) => s.group === groups[3]).map(link) },
 ];
 

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import tower from '../assets/kanoo-tower-upscaled.jpg';
-import laptop from '../assets/laptop.avif';
+import servers from '../assets/home/servers.jpg';
 import f5 from '../assets/f5-gold.png';
 import ContactBand from '../components/ContactBand.astro';
 import { services, figures } from '../data.js';
@@ -20,7 +20,6 @@ import { services, figures } from '../data.js';
     </div>
     <div class="relative min-h-80">
       <Image src={tower} quality={90} alt="Kanoo Tower seen from the street" class="absolute inset-0 size-full object-cover grayscale" loading="eager" fetchpriority="high" />
-      <span class="absolute left-0 top-0 size-20 bg-red lg:size-28" aria-hidden="true"></span>
     </div>
   </section>
 
@@ -62,9 +61,8 @@ import { services, figures } from '../data.js';
         </div>
       ))}
     </dl>
-    <div class="relative min-h-60">
-      <Image src={laptop} alt="Two people working together at a laptop" widths={[600, 900, 1200]} sizes="(min-width: 64rem) 43vw, 100vw" class="absolute inset-0 size-full object-cover grayscale" />
-      <span class="absolute bottom-6 right-0 size-16 bg-red" aria-hidden="true"></span>
+    <div class="relative min-h-80">
+      <Image src={servers} alt="Server racks with network cables and status lights" widths={[600, 900, 1200, 1800, 2400]} sizes="(min-width: 64rem) 60vw, 100vw" quality={85} class="absolute inset-0 size-full object-cover object-[35%_40%]" />
     </div>
   </section>
 

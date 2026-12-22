@@ -36,9 +36,17 @@ const related = (s.related ?? []).map((slug) => solutions.find((x) => x.slug ===
   )}
 
   {s.figure && (
-    <figure class="frame edge-x pb-12">
-      <Image src={img[s.figure[0]]} alt={s.figure[1]} widths={[300, 600, 1233].filter((w) => w <= img[s.figure[0]].width)} sizes="(min-width: 64rem) 60vw, 100vw" class="h-auto w-full" style={`max-width:${img[s.figure[0]].width}px`} />
+    <figure class:list={['frame edge-x pb-12', s.figureSmall && 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]']}>
+      <Image src={img[s.figure[0]]} alt={s.figure[1]} widths={[300, 600, 1233].filter((w) => w <= img[s.figure[0]].width)} sizes="(min-width: 64rem) 60vw, 100vw" class:list={['h-auto w-full', s.figureSmall && 'aspect-[16/7] max-w-3xl object-cover lg:col-start-2']} style={`max-width:${s.figureSmall ? 768 : img[s.figure[0]].width}px`} />
     </figure>
+  )}
+
+  {s.logoRow && (
+    <ul class="frame edge-x flex flex-wrap items-center justify-between gap-x-12 gap-y-8 border-t border-rule py-10">
+      {s.logoRow.map(([key, name]) => (
+        <li><Image src={img[key]} alt={name} width={Math.round(Math.min(220, (56 * img[key].width) / img[key].height))} densities={[1, 1.5]} class="h-auto max-w-full mix-blend-multiply" /></li>
+      ))}
+    </ul>
   )}
 
   {s.products?.map((p) => (
