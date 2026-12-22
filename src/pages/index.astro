@@ -8,6 +8,9 @@ import servers from '../assets/home/servers.jpg';
 import f5 from '../assets/f5-gold.png';
 import ContactBand from '../components/ContactBand.astro';
 import { services, figures } from '../data.js';
+
+const logos = import.meta.glob('../assets/solutions/*.{png,svg}', { eager: true, import: 'default' });
+const logo = (file) => logos[`../assets/solutions/${file}`];
 ---
 <Base title="K-Soft | IT consultancy (design concept)">
   <script is:inline slot="head" src="/intro-gate.js"></script>
@@ -34,25 +37,34 @@ import { services, figures } from '../data.js';
     </div>
   </section>
 
-  <section id="about" class="frame grid lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)]">
-    <div class="on-dark edge-l bg-red py-14 pr-8 text-paper">
-      <p class="kicker">About K-Soft</p>
-      <h2 class="mt-4 max-w-md text-4xl leading-[1.08] lg:text-[2.75rem]">Always deliver more than expected.</h2>
-      <p class="mt-5 max-w-sm leading-relaxed">Committed to exceptional IT consulting that puts our customers' needs first, with technology solutions that align with your goals.</p>
-      <a href="/our-company" class="link mt-5">Our Company <Icon name="arrow" /></a>
+  <section id="about" class="frame edge-x py-14 lg:py-20">
+    <div class="grid gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <h2 class="text-4xl lg:text-5xl">What we do</h2>
+      <div>
+        <p class="max-w-2xl text-lg leading-relaxed text-grey lg:text-xl">IT consulting that puts our customers' needs first, with technology that fits your goals.</p>
+        <a href="/our-company" class="link mt-2">Our Company <span class="text-red"><Icon name="arrow" /></span></a>
+      </div>
     </div>
-    <div id="solutions" class="edge-r flex items-center py-10 pl-6 lg:pl-12">
-      <ul class="w-full border-t-2 border-ink">
-        {services.map((s) => (
-          <li id={s.id} class="scroll-mt-8 border-b border-rule target:bg-mist">
-            <a href={s.href} class="group flex min-h-18 items-center justify-between gap-6 py-4 pr-2 text-2xl font-semibold tracking-tight transition-colors hover:text-red lg:text-3xl">
+    <ul id="solutions" class="mt-10 border-t-2 border-ink">
+      {services.map((s) => (
+        <li id={s.id} class="scroll-mt-8 border-b border-rule target:bg-mist">
+          <a href={s.href} class="group grid items-center gap-x-10 gap-y-3 py-7 transition-colors hover:bg-mist focus-visible:bg-mist lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,5fr)]">
+            <span class="flex items-center justify-between gap-4 text-2xl font-semibold tracking-tight lg:text-[1.75rem]">
               {s.name}
-              <span class="shrink-0 text-red transition-transform duration-200 group-hover:translate-x-2 group-focus-visible:translate-x-2"><Icon name="arrow" size={24} /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+              <span class="shrink-0 text-red transition-transform duration-200 group-hover:translate-x-2 group-focus-visible:translate-x-2"><Icon name="arrow" size={22} /></span>
+            </span>
+            <span class="leading-relaxed text-grey">{s.detail}</span>
+            {s.vendors && (
+              <span class="flex flex-wrap items-center gap-x-6 gap-y-3 lg:justify-end">
+                {s.vendors.map(([file, name]) => (
+                  <Image src={logo(file)} alt={name} height={Math.round(Math.min(26, (104 * logo(file).height) / logo(file).width))} densities={[1, 2]} class="mix-blend-multiply grayscale transition duration-200 group-hover:grayscale-0 group-focus-visible:grayscale-0" />
+                ))}
+              </span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section aria-label="K-Soft in numbers" class="frame grid lg:grid-cols-[minmax(0,57fr)_minmax(0,43fr)]">

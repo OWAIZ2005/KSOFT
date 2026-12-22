@@ -1,10 +1,10 @@
 export const services = [
-  { id: 'network', href: '/solutions/network-security', name: 'Network Security', icon: 'shield' },
-  { id: 'application', href: '/solutions/application-security', name: 'Application Security', icon: 'layers' },
-  { id: 'web', href: '/solutions/web-security', name: 'Web Security', icon: 'globe' },
-  { id: 'cloud', href: '/solutions#cloud', name: 'Cloud Security', icon: 'cloud' },
-  { id: 'digital', href: '/solutions/digital-security', name: 'Digital Security Services', icon: 'bars' },
-  { id: 'professional', href: '/solutions#professional', name: 'Professional Services', icon: 'code' },
+  { id: 'network', href: '/solutions/network-security', name: 'Network Security', icon: 'shield', detail: 'Next generation firewalls, designed, deployed and supported across the Gulf.', vendors: [['forcepoint.svg', 'Forcepoint'], ['checkpoint.svg', 'Check Point'], ['fortinet.svg', 'Fortinet'], ['f5.png', 'F5']] },
+  { id: 'application', href: '/solutions/application-security', name: 'Application Security', icon: 'layers', detail: 'Web application firewalls, bot defence and managed cloud protection.', vendors: [['f5.png', 'F5'], ['silverline.png', 'F5 Silverline']] },
+  { id: 'web', href: '/solutions/web-security', name: 'Web Security', icon: 'globe', detail: 'Secure web gateways that block inbound threats and apply your internet policy.', vendors: [['bluecoat.png', 'Blue Coat'], ['forcepoint.svg', 'Forcepoint']] },
+  { id: 'cloud', href: '/solutions#cloud', name: 'Cloud Security', icon: 'cloud', detail: 'Secure cloud solutions that protect data and applications, for safe access and compliance.' },
+  { id: 'digital', href: '/solutions/digital-security', name: 'Digital Security Services', icon: 'bars', detail: 'SOC, MDR and SIEM as a service, penetration testing and configuration audits.' },
+  { id: 'professional', href: '/solutions#professional', name: 'Professional Services', icon: 'code', detail: 'Expert IT consulting and solutions tailored to your business.' },
 ];
 // Figures as shown on ksoftme.com. Confirm with K-Soft before reuse.
 export const figures = [
