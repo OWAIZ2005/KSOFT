@@ -16,6 +16,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta name="description" content="Unofficial design concept for K-Soft. Not the company's website." />
     <link rel="icon" href="/icon.png" />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <a href="#main" class="btn sr-only focus:not-sr-only focus:!absolute focus:z-30">Skip to content</a>
@@ -93,5 +94,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         </ul>
       </div>
     </footer>
+    <slot name="overlay" />
   </body>
 </html>

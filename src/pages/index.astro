@@ -3,12 +3,15 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import tower from '../assets/kanoo-tower-upscaled.jpg';
+import Intro from '../components/Intro.astro';
 import servers from '../assets/home/servers.jpg';
 import f5 from '../assets/f5-gold.png';
 import ContactBand from '../components/ContactBand.astro';
 import { services, figures } from '../data.js';
 ---
 <Base title="K-Soft | IT consultancy (design concept)">
+  <script is:inline slot="head" src="/intro-gate.js"></script>
+  <Intro slot="overlay" />
   <section class="frame grid lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)]">
     <div class="edge-l py-12 pr-6 lg:py-14">
       <div class="border-l border-rule pl-6">

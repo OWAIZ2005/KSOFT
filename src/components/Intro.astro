@@ -1,0 +1,13 @@
+---
+// The K-Soft brand ident. Settings: src/intro/timeline.js
+import logo from '../assets/intro/full.png';
+import '../intro/intro.css';
+---
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="K-Soft introduction" hidden>
+  <div class="intro-studio" aria-hidden="true"></div>
+  <img class="intro-final" src={logo.src} width={logo.width} height={logo.height} alt="K-Soft, a YBA Kanoo enterprise" decoding="async" />
+  <button type="button" class="intro-skip">Skip</button>
+</div>
+<script>
+  import '../intro/intro.js';
+</script>

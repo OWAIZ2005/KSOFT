@@ -1,0 +1,117 @@
+/* White cover shown by intro-gate.js until the ident takes over. */
+html.intro-pending body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #fff;
+}
+
+html.intro-playing {
+  overflow: hidden;
+}
+
+html.intro-playing header > a[href='/'] img {
+  visibility: hidden; /* the flying logo lands here */
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+}
+
+.intro[hidden] {
+  display: none;
+}
+
+/* White backdrop, separate so it can fade while the logo stays solid. */
+.intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  z-index: -2;
+}
+
+.intro-studio {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background:
+    radial-gradient(56% 34% at 50% 45%, #fff 35%, rgb(255 255 255 / 0) 100%),
+    radial-gradient(75% 62% at 50% 56%, rgb(233 235 241 / 0.75), rgb(240 241 245 / 0.35) 55%, rgb(255 255 255 / 0) 100%);
+}
+
+.intro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-final {
+  position: relative;
+  height: auto;
+  max-width: none;
+  opacity: 0;
+}
+
+.intro.is-final .intro-final {
+  opacity: 1;
+}
+
+.intro.is-final canvas,
+.intro.is-final .intro-studio {
+  opacity: 0 !important;
+  transition: opacity 0.25s linear;
+}
+
+.intro.is-simple .intro-final {
+  animation: intro-fade 0.5s ease-out both;
+}
+
+.intro.is-leaving {
+  pointer-events: none;
+}
+
+.intro.is-leaving::before {
+  opacity: 0;
+  transition: opacity 0.75s ease-in-out 0.15s;
+}
+
+.intro.is-leaving.is-simple .intro-final {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in 0.2s;
+}
+
+.intro-skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid #d9d9de;
+  background: #fff;
+  color: #55555c;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.intro-skip:hover {
+  color: #0c0c0d;
+  border-color: #0c0c0d;
+}
+
+.intro.is-leaving .intro-skip {
+  visibility: hidden;
+}
+
+@keyframes intro-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
