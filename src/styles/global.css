@@ -51,3 +51,16 @@
   .nav-link { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; border-bottom: 2px solid transparent; font-size: 0.9375rem; }
   .nav-link:hover, .nav-link[aria-current="page"], .nav-link[data-current] { border-color: var(--color-red); }
 }
+
+/* Home hero photo: eased stops, so no edge shows where the fade starts. */
+.fade-photo {
+  --fade-y: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.2) 4%, rgb(0 0 0 / 0.65) 10%, rgb(0 0 0 / 0.92) 15%, #000 20%, #000 76%, rgb(0 0 0 / 0.92) 82%, rgb(0 0 0 / 0.65) 89%, rgb(0 0 0 / 0.2) 96%, transparent);
+  mask-image: var(--fade-y);
+}
+
+@media (min-width: 64rem) {
+  .fade-photo {
+    mask-image: var(--fade-y), linear-gradient(to right, transparent, rgb(0 0 0 / 0.15) 6%, rgb(0 0 0 / 0.5) 15%, rgb(0 0 0 / 0.85) 26%, #000 38%);
+    mask-composite: intersect;
+  }
+}
