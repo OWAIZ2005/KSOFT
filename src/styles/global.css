@@ -35,6 +35,16 @@
   .menu-panel { position: absolute; inset: auto 0; top: 7.5rem; top: anchor(--header bottom, 7.5rem); width: 100%; max-width: none; max-height: 75vh; overflow-y: auto; border-inline: 0; }
   /* Dims the page under the open menu; the header stays clear. */
   .menu-mega { border-width: 1px 0 0; border-color: var(--color-rule); box-shadow: 0 100vmax 0 100vmax rgb(12 12 13 / 0.45); }
+  /* Phone menu: short list first; solutions fold open one group at a time. */
+  .menu-drawer { max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); overscroll-behavior: contain; border-width: 0 0 1px; border-color: var(--color-rule); box-shadow: 0 100vmax 0 100vmax rgb(12 12 13 / 0.45); clip-path: inset(0 0 -100vmax 0); }
+  .drawer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; cursor: pointer; }
+  .drawer-row:focus-visible { outline-offset: -3px; }
+  .drawer-row svg { flex: none; color: var(--color-red); }
+  summary.drawer-row { list-style: none; }
+  summary.drawer-row::-webkit-details-marker { display: none; }
+  details[open] > summary svg { transform: rotate(180deg); }
+  .menu-toggle .when-open, header:has(#mobile-menu:popover-open) .menu-toggle .when-closed { display: none; }
+  header:has(#mobile-menu:popover-open) .menu-toggle .when-open { display: inline; }
   /* Side margins follow the mockup: a share of the width, not a centred column. */
   .frame { --edge: clamp(1.5rem, 5cqw, 8rem); container-type: inline-size; }
   .edge-l { padding-left: var(--edge); }

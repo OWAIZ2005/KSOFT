@@ -56,23 +56,39 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         </ul>
       </nav>
       <a href="/contact-us" class="btn hidden !px-8 lg:inline-flex xl:!pr-[max(2rem,var(--edge))]">Get in Touch <Icon name="arrow" /></a>
-      <button type="button" popovertarget="mobile-menu" class="flex min-h-16 cursor-pointer items-center bg-red px-6 text-paper lg:hidden" aria-label="Menu"><Icon name="menu" size={24} /></button>
-      <div id="mobile-menu" popover class="menu-panel border-y border-rule bg-paper px-6 py-3 text-ink lg:!hidden">
+      <button type="button" popovertarget="mobile-menu" class="menu-toggle flex min-h-16 cursor-pointer items-center bg-red px-6 text-paper lg:hidden" aria-label="Menu"><span class="when-closed"><Icon name="menu" size={24} /></span><span class="when-open"><Icon name="close" size={24} /></span></button>
+      <div id="mobile-menu" popover class="menu-panel menu-drawer bg-paper text-ink lg:!hidden">
         <nav aria-label="Mobile">
-          <ul>
+          <ul class="border-t border-rule">
             {nav.map((i) => (
-              <li>
-                <a class="block py-3" href={i.href}>{i.label}</a>
-                {i.menu && i.menu.map((col) => (
-                  <div class="border-l border-rule pl-4">
-                    <p class="pt-2 text-sm font-semibold">{col.group}</p>
-                    <ul>{col.links.map((c) => <li><a class="block py-2 text-sm" href={c.href}>{c.label}</a></li>)}</ul>
-                  </div>
-                ))}
+              <li class="border-b border-rule">
+                {i.menu ? (
+                  <details open={path.startsWith(i.href)}>
+                    <summary class="drawer-row text-lg font-semibold">{i.label} <Icon name="chevron" size={20} /></summary>
+                    <div class="bg-mist">
+                      {i.menu.map((col) => (
+                        <details name="drawer-group" class="border-t border-rule" open={col.links.some((c) => c.href === path)}>
+                          <summary class="drawer-row !pl-9 font-semibold">{col.group} <Icon name="chevron" size={18} /></summary>
+                          <ul class="bg-paper py-1">
+                            {col.links.map((c) => (
+                              <li><a class="flex min-h-12 items-center py-2 pl-12 pr-6 aria-[current=page]:font-semibold aria-[current=page]:text-red" href={c.href} aria-current={c.href === path ? 'page' : undefined}>{c.label}</a></li>
+                            ))}
+                          </ul>
+                        </details>
+                      ))}
+                      <a class="drawer-row border-t border-rule !pl-9 font-semibold text-red" href={i.href}>All solutions <Icon name="arrow" /></a>
+                    </div>
+                  </details>
+                ) : (
+                  <a class="drawer-row text-lg font-semibold aria-[current=page]:text-red" href={i.href} aria-current={i.href === path ? 'page' : undefined}>{i.label} <Icon name="arrow" /></a>
+                )}
               </li>
             ))}
           </ul>
         </nav>
+        <div class="p-6">
+          <a href="/contact-us" class="btn w-full justify-center">Get in Touch <Icon name="arrow" /></a>
+        </div>
       </div>
     </header>
     <main id="main"><slot /></main>
