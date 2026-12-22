@@ -64,3 +64,21 @@
     mask-composite: intersect;
   }
 }
+
+/* Home server photo: same soft top and left; the bottom melts into the dark section below. */
+.fade-servers {
+  --fade-top: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.2) 4%, rgb(0 0 0 / 0.65) 10%, rgb(0 0 0 / 0.92) 15%, #000 20%);
+  background: var(--color-night);
+  mask-image: var(--fade-top);
+}
+
+.fade-servers img {
+  mask-image: linear-gradient(to bottom, #000 72%, rgb(0 0 0 / 0.65) 85%, transparent 98%);
+}
+
+@media (min-width: 64rem) {
+  .fade-servers {
+    mask-image: var(--fade-top), linear-gradient(to right, transparent, rgb(0 0 0 / 0.15) 6%, rgb(0 0 0 / 0.5) 15%, rgb(0 0 0 / 0.85) 26%, #000 38%);
+    mask-composite: intersect;
+  }
+}
