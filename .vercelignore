@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.c*
+ksoft-images
+logo
+*.md
+*.py
+*.bat
+ksoft-image-links.md
