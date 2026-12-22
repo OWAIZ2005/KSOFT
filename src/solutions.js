@@ -1,0 +1,205 @@
+// Solution pages from ksoftme.com, reworded for the concept. Product claims are the site's or the vendor's: confirm before reuse.
+export const groups = ['Cyber Security Solutions', 'Application Solutions', 'Digital Security Solutions', 'More software and systems'];
+const CYBER = groups[0], APPS = groups[1], DIGITAL = groups[2], MORE = groups[3];
+
+export const solutions = [
+  {
+    slug: 'network-security', group: CYBER, name: 'Network Security', tagline: "Your network's safety, our priority",
+    title: 'Elevate security with our network solutions',
+    summary: 'Next generation firewalls, designed, deployed and supported across the Gulf.',
+    intro: [
+      'Large amounts of personal, commercial and confidential data now sit on private or openly accessible networks. As threats grow, defending network infrastructure against attack and unauthorised access matters more than ever, using both software and hardware.',
+      'Gartner notes that as firewall vendors build in more security features, integration and automation, firewalls are becoming network security platforms.',
+      'The K-Soft team designs, deploys and supports multiple firewall solutions for complex enterprise networks across the Gulf region.',
+    ],
+    products: [
+      { name: 'Forcepoint Next Generation Firewall (NGFW)', logo: 'forcepoint', text: ['A secure and efficient enterprise firewall that connects and protects people, and the data they use, across the enterprise network with high efficiency, availability and security.'] },
+      { name: 'Check Point', logo: 'checkpoint', text: ['Data and network protection for organisations of all sizes on an integrated next generation firewall platform. Check Point gateways are designed for SandBlast Network protection against fifth generation cyber attacks.'] },
+      { name: 'Fortinet', logo: 'fortinet', text: ['FortiGate next generation firewalls run on purpose-built security processing units, including the NP7 network processor. They suit hybrid and hyperscale data centres, meeting their performance needs while managing security risk for better user experience and business continuity.'] },
+      { name: 'F5', logo: 'f5', text: ['F5 Advanced Firewall Manager (AFM) stops network threats before they disrupt data centre resources. It is a high-performance, stateful, full-proxy firewall for the most widely deployed protocols.', 'Its application-centric design tracks network sessions, keeps deep application awareness and mitigates targeted attacks on finer detail than traditional firewalls.'] },
+    ],
+  },
+  {
+    slug: 'application-security', group: CYBER, name: 'Application Security', tagline: 'Safeguarding digital pathways',
+    title: 'Your shield against application threats',
+    summary: 'Web application firewalls, bot defence and managed cloud protection.',
+    intro: [
+      'Enterprises and financial institutions run a growing number of public-facing applications for their customers, which adds complexity, risk and a wider attack surface.',
+      "Threats to an application's confidentiality, integrity and availability often slip past traditional defences, so securing applications is essential to protect your data and business.",
+      "Veracode's State of Software Security report (volume 10) tested 85,000 applications: 83% had at least one flaw, 10 million flaws were found in total, and 20% of applications had a high severity flaw.",
+      'A Web Application Firewall (WAF) filters, monitors and blocks malicious HTTP/S traffic to a web application and stops unauthorised data leaving it, following policies that decide what is safe.',
+    ],
+    tags: ['WAF', 'Secure access', 'Denial of service', 'Anti-fraud and anti-bot'],
+    products: [
+      { name: 'F5 Advanced WAF', logo: 'f5', text: ['Identifies vulnerabilities and web attacks and protects your web applications from them.', 'Detects and mitigates automated attacks by bots and other tools before they cause damage, using machine learning for accuracy.'] },
+      { name: 'Shape Defense', logo: 'shape', text: ['Protects your website from bots, fake users and unauthorised transactions while making it faster.', 'A complete anti-automation solution built on the platform that defends 20% of Fortune 500 brands, suitable for websites of all kinds.'] },
+      { name: 'F5 Silverline', logo: 'silverline', text: ['Cloud-based managed security services that protect on-premises and multi-cloud deployments, backed by the F5 Silverline Security Operations Center (SOC). The platform includes Silverline Web Application Firewall and Silverline Shape Defense.', 'Silverline WAF is a managed cloud service for internet-facing applications and data. It mitigates general, automated and application-specific threats, enforces compliance with standards such as PCI DSS, and is delivered from globally dispersed data centres with a 24×7 SOC.'] },
+    ],
+  },
+  {
+    slug: 'web-security', group: CYBER, name: 'Web Security', tagline: "Diving into security's heart",
+    title: 'Revealing our web security excellence',
+    summary: 'Secure web gateways for inbound threats and outbound policy.',
+    intro: [
+      'Web security stops unsafe inbound traffic entering your network and enforces company policy on outbound internet use. It filters unwanted software and malware from user-initiated traffic and enforces corporate and regulatory compliance.',
+      'Gartner sets a minimum for these gateways: URL filtering, malicious code detection and filtering, and application controls for popular web applications such as instant messaging and Skype.',
+      'A secure web gateway, on-premises or cloud-delivered, is a full proxy between users and the internet. It inspects requests against company policy and blocks malicious applications and sites, with URL filtering, application control, data loss prevention, antivirus and HTTP/S inspection.',
+    ],
+    products: [
+      { name: 'Blue Coat', logo: 'bluecoat', text: ['Symantec (Blue Coat) ProxySG and Advanced Secure Gateway (ASG) are high-performance secure web gateways protecting web, social media, applications and mobile networks.', 'They combine with the cloud-delivered Web Security Service for a centrally managed hybrid solution.'] },
+      { name: 'Forcepoint', logo: 'forcepoint', text: ['Forcepoint Web Security Gateway is a leading secure web gateway, offering strong protection against modern web threats at a low total cost of ownership.'] },
+    ],
+  },
+  {
+    slug: 'ddos', group: CYBER, name: 'DDoS Solutions', tagline: 'Defend against disruption',
+    title: 'Mitigate threats with our DDoS solutions',
+    summary: 'Cloud mitigation of distributed denial of service attacks with F5 Silverline.',
+    intro: ['DDoS attacks are growing in scale and complexity, mixing high-volume traffic with stealthy, low-and-slow attacks on applications. Stopping them before they reach the enterprise network needs a hybrid of cloud-based mitigation and on-premises protection.'],
+    products: [
+      { name: 'F5 Silverline DDoS Protection', logo: 'silverline', text: [
+        'A service on the F5 Silverline cloud platform that detects and mitigates DDoS attacks in real time, with the bandwidth to stop even very large volumetric attacks before they reach your network.',
+        'The vendor states it offers 10 times the bandwidth per customer of the largest existing mitigation providers, from large new data centres built for current attacks.',
+        'It is run by skilled, certified SOC analysts in a dedicated Security Operations Center.',
+        'It covers the full range of DDoS attacks, from Layer 7 to large-scale floods that exceed the internet connection before traffic reaches on-premises equipment.',
+      ] },
+    ],
+  },
+  {
+    slug: 'laboratory-automation', logo: 'revol', group: APPS, name: 'Laboratory Automation Solutions', tagline: 'Empower innovation, enhance precision',
+    title: 'Elevating laboratories through automation',
+    summary: 'Revol LIMS 8.0 for regulated and industrial laboratories.',
+    intro: [
+      'Revol LIMS 8.0 is a next generation Laboratory Information Management System, built for regulated and industrial laboratories that need data integrity, instrument connectivity and end-to-end workflow automation.',
+      "From upstream oil and gas testing to environmental monitoring, food safety, clinical diagnostics and pharmaceutical quality control, one platform adapts to your laboratory's processes without costly custom development.",
+      'It manages samples, tests, results, instruments and compliance, and connects with instruments, ERP and enterprise systems, giving managers and quality teams visibility from sample receipt to final report.',
+      'It is built for ISO/IEC 17025, 21 CFR Part 11, GLP and GMP, deploys on-premises or in the cloud, and suits single laboratories and multi-site operations.',
+      'Organisations using it include Saudi Electricity Company, PAFN Kuwait, GEOCHEM Arabia, FARABI Petrochemicals, Alhoty Stanger, ADNOC and the Electricity and Water Authority (EWA).',
+    ],
+    lists: [
+      { name: 'Why Revol LIMS for the GCC region', items: ['Compliance support for ISO/IEC 17025, GLP, GMP and 21 CFR Part 11 environments', 'Proven in oil and gas, petrochemical, environmental, food and beverage, and clinical laboratories', 'On-premises or cloud deployment for enterprise and site needs', 'Integrates with a wide range of analytical and diagnostic instruments, removing manual data entry', 'Connects with ERP and other enterprise systems for end-to-end data flow', 'Configurable workflows that match your existing practice, without disruptive custom coding', 'Full chain of custody, audit trails and electronic signatures', 'Multi-site and multi-department support with role-based access and central reporting', 'Implementation, training and post-launch support delivered locally by K-Soft'] },
+      { name: 'Key capability areas', items: ['Sample and batch management', 'Test request and results workflow', 'Instrument and equipment integration', 'Certificate of Analysis (CoA) and report generation', 'Document and SOP management', 'Audit trail and electronic records (21 CFR Part 11 / ALCOA+)', 'Dashboards and business intelligence reporting', 'ERP integration'] },
+    ],
+    sections: [{ name: 'Product overview', text: ['A complete laboratory management platform: sample management, tests and results, instrument integration, document control and regulatory compliance in one scalable system, whether for a high-throughput petrochemical quality lab, an ISO 17025 environmental testing facility or a multi-site clinical diagnostics network.'] }],
+    tiles: { name: 'Key industries', items: [['lab-testing', 'Testing and calibration'], ['lab-petrochemical', 'Petrochemical'], ['lab-pharma', 'Pharmaceutical'], ['lab-environment', 'Environment'], ['lab-healthcare', 'Healthcare'], ['lab-minerals', 'Minerals'], ['lab-forensic', 'Forensic'], ['lab-life', 'Life science']] },
+    related: ['integration-manager'],
+  },
+  {
+    slug: 'cargo-logistics', group: APPS, name: 'Cargo and Logistics Solutions', tagline: 'Where speed, reliability and logistics meet precision',
+    title: 'Empowering trade through smart cargo and logistics',
+    summary: 'GALAXY cargo handling and the Airport Cargo Community System from Kale.',
+    intro: [
+      'Rising cargo volumes call for robust handling software that streamlines operations. Legacy systems and siloed infrastructure have long held back air cargo, and investment in technology is needed for a future-ready industry.',
+      'An end-to-end air freight system fills the gaps in legacy systems, cuts duplicated work and documentation, and brings transparency and dependability, speeding up processes and growth.',
+    ],
+    products: [
+      { name: 'GALAXY International Airport Cargo Handling System', logo: 'kale', text: ['Cloud-based cargo handling software for international and domestic operations that automates airport warehouses and gives handlers visibility and better planning. It is implemented at more than 100 air cargo stations worldwide.', 'It integrates with handheld terminals, devices and payment gateways, covers imports, exports, transhipment and domestic handling end to end, and exchanges EDI with customs, airlines and other parties. It also covers ULD management, service level agreements, tracking, terminal and airline invoicing, and mail and courier handling.'],
+        features: { name: 'Unique functions of GALAXY', items: [
+          ['Warehousing', 'ETV and ASRS interface; cargo locations and alerts by airline and special handling code; airside and landside doors, docks and workstations.'],
+          ['Invoicing', 'Dynamic storage and handling charges, collect and CC fees, credit accounts, periodic invoicing for cash and credit customers, payments and receipts.'],
+          ['SLA management', 'Service levels managed per airline, with performance shown online against the agreed targets.'],
+          ['ULD management', 'Sends UCM (in and out), SCM and LUC messages; records ULD closure, scale weight and contour code.'],
+          ['Dock and gate in and out', 'Records movements for each shipment against a Vehicle Control Ticket on a handheld device.'],
+          ['Auction and disposal', 'Tracks how long shipments stay after flight arrival, at master and house air waybill level.'],
+          ['Courier and mail', 'Processes courier and mail shipments alongside cargo.'],
+        ] },
+        benefits: ['Operational automation', 'Thorough visibility', 'Regulatory compliance', 'Third party application interfacing', 'Reduced operational cost', 'Quick return on investment'] },
+      { name: 'Airport Cargo Community System (ACS)', logo: 'kale', text: ['Demand for very fast delivery has made air cargo more important, while paper at every step holds it back. According to IATA, a shipment carries about 30 document types and well over 100 copies, adding overhead, dwell time and opacity.', "ACS from Kale is a United Nations award-winning single window platform that connects airport, ground handlers, transporters, freight forwarders, customs brokers, airlines, importers, exporters and customs on one cloud platform. It cuts unnecessary documents and delays and makes business easier, easing each participant's dealings with the others."],
+        features: { name: 'Unique functions of ACS', items: [
+          ['e-Booking', 'Forwarders view airline schedules and request bookings, with standard EDI messages for confirmation.'],
+          ['e-AWB', 'Captures and amends air waybills, sends FWB and FHL pre-alerts to airlines and handlers, and manages AWB stock.'],
+          ['Truck slot and dock management', 'Configurable slots and docks that truckers and forwarders can book to bring cargo to the airport.'],
+          ['e-DO', 'Airline delivery orders with payment by deposit account or gateway; agents can release consolidated orders to sub-agents and consignees.'],
+          ['e-Manifest filing', 'Converts airline FFM messages to customs format, files them, returns acknowledgements to airlines and helps with consolidated manifest (CGM) filing.'],
+          ['e-Payment', 'Forwarders pay through the portal by predefined account or payment gateway.'],
+        ] },
+        benefits: ['Reduced gate congestion', 'Improved efficiency', 'Sustainability and compliance', 'Electronic compliance', 'Visibility and transparency', 'Customer delight'] },
+    ],
+    links: [['Air freight software (Kale)', 'https://kalelogistics.com/air-freight-software/']],
+  },
+  {
+    slug: 'digital-security', group: DIGITAL, name: 'Digital Security Solutions', tagline: 'Empowering your digital journey',
+    title: 'Secure every step with tailored digital security',
+    summary: 'Managed security, assessment, penetration testing and reviews.',
+    intro: [
+      'A security assessment identifies, analyses, ranks and safely exploits vulnerabilities, showing the technical risk in your systems and how well your defences work.',
+      'It helps you understand weaknesses in hardware and software configurations and their potential impact on your whole IT infrastructure, so you can prioritise fixes by business impact.',
+      'K-Soft reports each vulnerability found, how it was exploited, its risk rating, and guidance and references to reduce it, and tests whether your controls block or prevent attacks.',
+      'Where other assessments rely on automated scans, our security testing uses real-world attack techniques and finds risks that tools often miss.',
+    ],
+    sections: [
+      { id: 'managed', name: 'Managed Security Services (SOC, MDR, SIEM as a Service)', text: ['Effective monitoring needs expert skills and resources, which we provide reliably and cost-effectively. Our managed SIEM collects event logs, correlates events and incidents across systems and networks, and alerts you.'] },
+      { id: 'vapt', name: 'Vulnerability Assessment (VA) and Penetration Testing (PT)', text: ['VA identifies technical, procedural and configuration weaknesses. PT tries to exploit them to measure real-world impact, so you can prioritise risks and their treatment.'] },
+      { id: 'sca', name: 'Secure Configuration Audit (SCA)', text: ['A technical assessment of server and device configuration to reduce attack surfaces, benchmarking operating systems and devices against secure baselines from the manufacturer, SCAP or CIS.'] },
+      { id: 'code-review', name: 'Secure Code Review', text: ['We help teams adopt secure coding during development or before deployment to remove common vulnerabilities early. Regular review within the development life cycle improves code quality and cost effectiveness and lowers reputational and operating risk.'] },
+      { id: 'architecture-review', name: 'Secure Architecture Review', text: ['We assess your IT infrastructure against industry best practice and relevant threat scenarios, then recommend prioritised improvements and controls based on defence in depth and secure by design.'] },
+    ],
+  },
+  {
+    slug: 'analytics-and-applications', group: MORE, name: 'Analytics and Application Software', tagline: 'Unlocking potential through application solutions',
+    title: 'Where innovation meets implementation',
+    summary: 'Northwest Analytics, Camo, sendQuick, Kale, GraphOn and Spirion.',
+    intro: [],
+    figure: ['applications-banner', 'Partner logos: Kale Logistics, sendQuick, Omni Clouds and Camo Analytics.'],
+    products: [
+      { name: 'Northwest Analytics (NWA)', logo: 'nwa', text: ['Data analytics, statistical process control and continuous process improvement software. K-Soft partners with NWA (USA) for quality analysis, from single-user SPC to a full quality information system.', 'It monitors critical process outputs and control inputs across multiple plants in real time, in one format, with control charts, cause and effect charts, histograms, Pareto and scatter analysis, check sheets and stratification diagrams.'],
+        list: { name: 'NWA offerings, as listed on the site', items: ['Data discovery', 'Data classification', 'Data life cycle management', 'Data loss prevention with an executive dashboard'] } },
+      { name: 'Camo Analytics: Unscrambler suite', logo: 'camo', text: ['Analytical modelling, prediction and optimisation software. Camo, founded in 1984 by Norwegian scientists, is a leader in industrial analytics that helps companies optimise processes and product quality.', 'The Unscrambler offers powerful analytics and interactive visualisation to develop products faster and improve quality. The vendor reports 25,000 scientists, researchers and engineers use it for large, complex data sets.'], links: [['Camo solutions', 'https://www.camo.com/solutions/']] },
+      { name: 'sendQuick', logo: 'sendquick', text: ['An SMS server application for efficient communication between a company, its employees, customers and partners.'], links: [['sendQuick products', 'https://www.sendquick.com.au/products.html']] },
+      { name: 'Kale Logistics', logo: 'kale', text: ['Multi-modal logistics and trade facilitation software for customs brokers, freight forwarders, shipping line agents, stevedores, surveyors, container freight stations, equipment control providers, vessel charterers, 3PL and warehouse operators, e-commerce logistics, transport providers, and air and ocean cargo stakeholders, helping them grow faster and standardise operations.', 'K-Soft partners with Kale to provide the GALAXY international and domestic Air Cargo Management System in the GCC.'], links: [['Global logistics solutions', 'https://www.kalelogistics.com/global-logistics-solutions/'], ['GALAXY air cargo', 'https://www.kalelogistics.com/galaxy-international-air-cargo/']] },
+      { name: 'GraphOn GO-Global', logo: 'graphon', text: ['Secure remote access to applications and documents from almost anywhere, on any connection, platform or operating system, through a private cloud. It is cost-effective to deploy compared with complex options such as Citrix XenApp or limited ones such as Microsoft Remote Desktop Services.', 'Two versions, with a product brochure or 30-day free trial from the vendor.'], links: [['GO-Global for Windows', 'https://www.graphon.com/products-and-solutions/go-global-windows'], ['GO-Global for Unix', 'https://www.graphon.com/products-and-solutions/go-global-for-unix']] },
+      { name: 'Spirion', logo: 'spirion', text: ['Enterprise data management software from a US company for sensitive data protection and data loss prevention, quick and easy to deploy, helping avoid costly breaches.', 'It monitors and protects personal information, medical records, card numbers and intellectual property across the enterprise, email and cloud. It suits healthcare, public sector, retail, education, financial services, energy, industrial and entertainment markets.'],
+        list: { name: 'Spirion covers', items: ['Data discovery', 'Data classification', 'Data life cycle management', 'Data loss prevention with an executive dashboard'] }, links: [['Spirion platform and trial', 'https://www.spirion.com/platform/']] },
+    ],
+  },
+  {
+    slug: 'integration-manager', group: MORE, name: 'Integration Manager', tagline: 'Bridging systems, amplifying efficiency',
+    title: 'Integration Manager for operational excellence',
+    summary: 'Thermo Scientific data transformation across instruments and business systems.',
+    intro: [
+      'Thermo Scientific Integration Manager is a flexible data transformation tool that translates and consolidates separate data sources and distributes data point to point across the enterprise. Departments simplify daily work and communicate better, and managers decide on up-to-date information.',
+      'Data from any instrument, service or third-party application is collected electronically into a central database, whatever its output format, and delivered to each recipient in the format they need.',
+    ],
+    lists: [
+      { name: 'Information for smarter decisions', items: ['Fully integrates laboratory instruments with LIMS, ERP, OLPA, AMDAS and MES systems', 'Lets all levels of management reach laboratory data inside familiar systems', 'Process operations staff see laboratory batch data beside online sensor readings in their MES control panel', 'Logistics and quality staff see current quality information in the corporate ERP'] },
+      { name: 'Secure, central data management', items: ['Configurable, open standards architecture tailored to your enterprise', 'Less reporting time, so scientists spend more time on science', 'Removes human error from manual reporting'] },
+    ],
+    figure: ['integration-diagram', 'Where Integration Manager sits: third-party applications connect through integration modules and web, API and message services to laboratory applications.'],
+    logo: 'thermo',
+  },
+  {
+    slug: 'plant-condition', group: MORE, name: 'Plant Condition Management Software', tagline: 'Empower innovation, enhance precision',
+    title: 'Plant condition and asset integrity with MISTRAS PCMS',
+    summary: 'PCMS inspection data management, implemented and supported with MISTRAS.',
+    intro: [
+      'K-Soft partners with MISTRAS, a US company of 41 years focused on plant condition management, asset integrity, criticality and protection management, and reliability. Together they implement and support PCMS software worldwide.',
+      'PCMS has decades of experience in mechanical integrity data management and is described as the industry\'s most experienced inspection database management system (IDMS).',
+    ],
+    logo: 'pcms',
+    lists: [
+      { name: 'PCMS manages', items: ['Corrosion management', 'Risk-Based Inspection (RBI)', 'Reliability Centred Maintenance (RCM)', 'Engineering calculations', 'Mobile inspection workflow'] },
+      { name: 'Our journey with MISTRAS PCMS in the region', items: ["K-Soft is PCMS's Middle East Center of Excellence for asset data management, project optimisation and on-site training", 'A dedicated, locally based first level project management, implementation and support team, with on-site support alongside MISTRAS USA', 'One system for refinery and plant assets across global sites, with flexible modular licensing, also available as SaaS', 'PCMS asset integrity software implemented at three ADNOC Refining plant sites in a record one year'] },
+      { name: 'MISTRAS partners with E2G for', items: ['Damage Plus', 'API 581 3rd Edition', 'RBI for valves', 'Fitness For Service (upcoming)'] },
+    ],
+    tiles: { name: 'PCMS modules', wide: true, items: [['pcms-activity', 'Activity tracking'], ['pcms-bi', 'Business intelligence analytics'], ['pcms-reporting', 'Reporting'], ['pcms-asset', 'Asset management'], ['pcms-rbi', 'Risk-based inspection'], ['pcms-rotating', 'Rotating equipment']] },
+    sections: [{ name: 'Risk-based inspection from E2G', logo: 'e2g', text: ['Many vendors offer RBI software and claim to follow API RP 580, and a few claim API RP 581. The Equity Engineering Group (E2G) states its software is the only API-branded RBI product, fully supporting the technology documented in API RP 581.'] }],
+    links: [['E2G API RBI software', 'https://www.e2g.com/software-tools/api-rbi-software/']],
+    related: ['pipeline-integrity'],
+  },
+  {
+    slug: 'pipeline-integrity', group: MORE, name: 'Pipeline Integrity Software', tagline: "Tomorrow's assurance, today's protection",
+    title: 'Safeguarding pipelines in the modern era',
+    summary: 'New Century Software for oil and gas pipeline integrity.',
+    intro: [
+      "MISTRAS's portfolio includes pipeline integrity software from New Century Software, which combines innovative software with deep pipeline expertise to serve the oil and gas pipeline industry.",
+      'Flexible software, data expertise and pipeline experience help organisations manage integrity and meet regulatory requirements for safety and reliability.',
+    ],
+    logo: 'newcentury', figure: ['pipeline', 'A pipeline running through open country.'],
+    related: ['plant-condition'],
+  },
+  {
+    slug: 'surveillance-systems', logo: 'geutebruck', logoDark: true, group: MORE, name: 'Security Surveillance Systems', tagline: 'Empowering vigilance, elevating security',
+    title: 'Geutebrück surveillance systems',
+    summary: 'Coming soon.',
+    intro: ['Coming soon.'],
+  },
+];

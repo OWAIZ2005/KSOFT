@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+
+// The two tabs on ksoftme.com/partners.
+const groups = [
+  ['Cyber Security Solutions', [['f5', 'F5'], ['fortinet', 'Fortinet'], ['netskope', 'Netskope'], ['veeam', 'Veeam'], ['mastercard', 'Mastercard'], ['crowe', 'Crowe'], ['trendmicro', 'Trend Micro'], ['bitdefender', 'Bitdefender'], ['beyondtrust', 'BeyondTrust'], ['sentinelone', 'SentinelOne'], ['sendquick', 'sendQuick'], ['broadcom', 'Broadcom'], ['aws', 'AWS'], ['forcepoint', 'Forcepoint'], ['delina', 'Delinea'], ['procol', 'Procol'], ['anomali', 'Anomali'], ['algosec', 'AlgoSec']]],
+  ['Application Solutions', [['kale', 'Kale Logistics'], ['revol', 'Revol']]],
+];
+const files = import.meta.glob('../assets/partners/*.{png,svg}', { eager: true, import: 'default' });
+// Scale each logo to fit the same box, so wide and square marks read evenly.
+const fit = (key) => {
+  const logo = files[`../assets/partners/${key}.svg`] ?? files[`../assets/partners/${key}.png`];
+  return { src: logo, width: Math.round(Math.min(200, (90 * logo.width) / logo.height)) };
+};
+---
+<Base title="Partners | K-Soft design concept">
+  <section class="frame edge-x py-14">
+    <p class="text-xl text-grey">Our esteemed network of partners</p>
+    <h1 class="mt-3 max-w-[14em] text-[clamp(2.5rem,4.8vw,5.25rem)] leading-[1.04]">Empowering collaboration and building bridges of success</h1>
+  </section>
+
+  {groups.map(([group, partners]) => (
+    <section class="frame edge-x border-t border-rule py-12">
+      <h2 class="text-3xl lg:text-4xl">{group}</h2>
+      <ul class="mt-8 grid grid-cols-2 border-l border-t border-rule sm:grid-cols-3 lg:grid-cols-6">
+        {partners.map(([key, name]) => (
+          <li class="flex min-h-48 flex-col items-center justify-between gap-4 border-b border-r border-rule p-5">
+            <span class="flex flex-1 items-center">
+              <Image {...fit(key)} alt="" densities={[1, 2]} class="h-auto max-w-full mix-blend-multiply" />
+            </span>
+            <span class="text-center text-sm font-semibold">{name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <ContactBand />
+</Base>

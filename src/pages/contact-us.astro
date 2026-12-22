@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { email } from '../data.js';
+
+// No form on purpose: the concept collects no visitor data.
+const map = 'https://www.google.com/maps/search/?api=1&query=Kanoo+Tower+Building+155+Road+1703+Diplomatic+Area+Bahrain';
+const promises = [
+  ['24/7 support', 'Dedicated support with timely help.'],
+  ['Expert support', 'Professional advice from our technology specialists.'],
+  ['Trusted partner', 'Secure and reliable solutions.'],
+  ['Long-term impact', 'Solutions that help your business grow.'],
+];
+---
+<Base title="Contact Us | K-Soft design concept">
+  <section class="frame edge-x py-14">
+    <p class="text-xl text-grey">Let's build a smarter, safer future together</p>
+    <h1 class="mt-3 text-[clamp(2.75rem,5.5vw,6rem)] leading-[1.02]">Bridge the Gap</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-grey lg:text-xl">Whether you have a question, need expert advice or are ready to start your next project, our team is here to help.</p>
+  </section>
+
+  <section aria-label="Ways to reach us" class="frame edge-x bg-mist py-10">
+    <dl class="grid gap-8 sm:grid-cols-3">
+      <div class="border-t-2 border-ink pt-4">
+        <dt class="text-grey">Phone</dt>
+        <dd><a class="inline-block py-2 text-2xl font-semibold hover:text-red" href="tel:+97317213004">+973 17213004</a></dd>
+      </div>
+      <div class="border-t-2 border-ink pt-4">
+        <dt class="text-grey">Email</dt>
+        <dd><a class="inline-block py-2 text-2xl font-semibold hover:text-red" href={`mailto:${email}`}>{email}</a></dd>
+      </div>
+      <div class="border-t-2 border-ink pt-4">
+        <dt class="text-grey">Working hours</dt>
+        <dd class="py-2 text-2xl font-semibold">Sun to Thu, 8:00 AM to 4:00 PM</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="frame edge-x py-14">
+    <h2 class="text-4xl lg:text-5xl">Our Location</h2>
+    <div class="mt-8 grid gap-10 md:grid-cols-2">
+      <div class="border-t border-rule pt-5">
+        <h3 class="text-2xl font-semibold">Head Office, Bahrain</h3>
+        <address class="mt-4 text-lg not-italic leading-relaxed">K-Soft Company WLL (A Kanoo Enterprise)<br />Office 1076, 17th Floor, YBA Kanoo Tower<br />Building 155, Road 1703, Diplomatic Area<br />Kingdom of Bahrain</address>
+        <a class="link mt-3" href={map} rel="noopener noreferrer">Open in Maps <span class="text-red"><Icon name="arrow" /></span></a>
+      </div>
+      <div class="border-t border-rule pt-5">
+        <h3 class="text-2xl font-semibold">Saudi Arabia Office</h3>
+        <address class="mt-4 text-lg not-italic leading-relaxed">K-Soft Company Branch<br />C/O Yusuf Bin Ahmed Kanoo Co. Ltd.<br />Building 5315, Kanoo Tower, King Saud Street, Rabiya District<br />Dammam, Kingdom of Saudi Arabia</address>
+        <a class="link mt-3" href="mailto:info@ksoftme.com">info@ksoftme.com</a>
+      </div>
+    </div>
+    <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {promises.map(([name, text]) => (
+        <li class="border-l border-rule px-5">
+          <h3 class="text-lg font-semibold">{name}</h3>
+          <p class="mt-2 leading-relaxed text-grey">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="on-dark frame edge-x bg-red py-14 text-paper">
+    <h2 class="text-4xl lg:text-5xl">Ready to Transform Your Business</h2>
+    <p class="mt-4 max-w-2xl text-lg">Connect with our experts and discover how K-Soft can help you achieve your goals with smart, secure and scalable solutions.</p>
+    <a class="link mt-4" href={`mailto:${email}`}>Email us <Icon name="arrow" /></a>
+  </section>
+</Base>

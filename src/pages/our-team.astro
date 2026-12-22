@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { reasons, email } from '../data.js';
+import najma from '../assets/team-najma.png';
+import anas from '../assets/team-anas.jpg';
+import nelgin from '../assets/team-nelgin.jpg';
+
+// Names and titles as shown on ksoftme.com. Two people are titled CEO: confirm with K-Soft.
+// Biographies and direct contacts are left out until K-Soft gives permission.
+const people = [
+  { name: 'Najma Alwadi', title: 'Chief Executive Officer', photo: najma },
+  { name: 'Anas Kamaluddin', title: 'CEO', photo: anas },
+  { name: 'Nelgin Nepolean', title: 'Director, Technical Services', photo: nelgin },
+];
+// From the site's team page. Its secure backup text repeats access management, so it is rewritten.
+const solutions = [
+  ['Application Delivery Controllers', 'Optimising and securing application delivery'],
+  ['Next Generation Firewalls', 'Advanced security for networks and data'],
+  ['Web Application Firewall', 'Protecting web applications from threats and vulnerabilities'],
+  ['DDoS Solution', 'Preventing distributed denial of service attacks'],
+  ['Managed Extended Detection and Response', 'Proactive threat detection and response'],
+  ['Privileged Access Management', 'Secure access control for critical systems'],
+  ['Secure Web Gateway', 'Filtering and monitoring internet traffic'],
+  ['Email Security', 'Encryption, threat detection and anti-phishing for email'],
+  ['Secure Backup', 'Protected copies of data for recovery'],
+  ['DLP Solutions', 'Protecting sensitive data from unauthorised access'],
+  ['NDR', 'Network detection and response to identify anomalies'],
+  ['NAC Solution', 'Network access control for stronger security'],
+  ['VMS', 'Video Management Solution'],
+  ['GHS', 'Ground Handling Solution'],
+  ['CCS', 'Cargo Community System'],
+  ['LIMS', 'Laboratory Information Management System'],
+];
+---
+<Base title="Our Team | K-Soft design concept">
+  <section class="frame edge-x py-14">
+    <p class="text-xl text-grey">Meet the minds behind our success</p>
+    <h1 class="mt-3 text-[clamp(2.75rem,5.5vw,6rem)] leading-[1.02]">Unveiling the Team</h1>
+  </section>
+
+  <section class="frame edge-x grid gap-8 border-t border-rule py-14 lg:grid-cols-2">
+    <div>
+      <p class="kicker">Who we are</p>
+      <h2 class="mt-4 text-[clamp(2.25rem,3.6vw,4.25rem)] leading-[1.08]">Empowering Your Business With IT</h2>
+    </div>
+    <p class="max-w-xl self-end text-lg leading-relaxed text-grey lg:text-xl">Our team is the backbone of our success. Talented people with diverse expertise deliver IT solutions that drive innovation and business growth, with a shared commitment to excellence, collaboration and customer satisfaction.</p>
+  </section>
+
+  <section class="frame edge-x bg-mist py-14">
+    <h2 class="text-4xl lg:text-5xl">Our Experts</h2>
+    <p class="mb-8 mt-2 text-lg text-grey">Ready for your services</p>
+    <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {people.map((p) => (
+        <li>
+          <Image src={p.photo} alt={`Portrait of ${p.name}`} widths={[400, 600, 800]} sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 50vw, 100vw" quality={90} class="aspect-square w-full object-cover grayscale" />
+          <div class="border-t-4 border-red pt-4">
+            <h3 class="text-2xl font-bold lg:text-3xl">{p.name}</h3>
+            <p class="mt-1 text-lg text-grey">{p.title}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="frame edge-x py-14">
+    <h2 class="text-4xl lg:text-5xl">Our Core Solutions</h2>
+    <p class="mt-3 max-w-2xl text-lg text-grey">Experience gained across changing economic periods helps our team identify the best opportunities.</p>
+    <ul class="mt-8 grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+      {solutions.map(([name, text]) => (
+        <li class="border-b border-rule py-5">
+          <h3 class="text-xl font-semibold tracking-tight">{name}</h3>
+          <p class="mt-1 text-grey">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="frame grid lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)]">
+    <div class="on-dark edge-l bg-red py-14 pr-8 text-paper">
+      <p class="kicker">We handle everything for you</p>
+      <h2 class="mt-4 max-w-md text-4xl leading-[1.08] lg:text-5xl">Technology Solutions Built for Growth</h2>
+      <p class="mt-5 max-w-md text-lg leading-relaxed">Solutions designed around your business needs, with sustainability in mind.</p>
+    </div>
+    <div class="edge-r py-14 pl-6 lg:pl-12">
+      <h2 class="text-4xl">Why Choose Us</h2>
+      <ul class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {reasons.map(([name, text]) => (
+          <li class="border-t border-rule pt-4">
+            <h3 class="text-xl font-semibold">{name}</h3>
+            <p class="mt-2 leading-relaxed text-grey">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="on-dark frame edge-x bg-night py-14 text-paper">
+    <h2 class="text-4xl lg:text-5xl">Let's Connect</h2>
+    <p class="mt-3 text-lg">We're here to help you with the right solutions. Reach out to us anytime.</p>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      <div class="border-t border-paper/40 pt-4">
+        <h3 class="text-xl font-semibold">Call for Us</h3>
+        <a class="mt-2 inline-block py-2 hover:underline" href="tel:+97317213004">+973 17213004</a>
+      </div>
+      <div class="border-t border-paper/40 pt-4">
+        <h3 class="text-xl font-semibold">Visit Us</h3>
+        <address class="mt-4 not-italic leading-relaxed">K-Soft Company WLL (A Kanoo Enterprise)<br />Office 1076, 17th Floor, Kanoo Tower<br />Building 155, Road 1703, Diplomatic Area<br />Kingdom of Bahrain</address>
+      </div>
+      <div class="border-t border-paper/40 pt-4">
+        <h3 class="text-xl font-semibold">Email Us</h3>
+        <a class="mt-2 inline-block py-2 hover:underline" href={`mailto:${email}`}>{email}</a>
+      </div>
+    </div>
+  </section>
+</Base>

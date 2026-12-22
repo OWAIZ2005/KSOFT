@@ -1,0 +1,51 @@
+/* K-Soft concept home page. Built to the owner's Swiss-style mockup (custom direction). */
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --color-*: initial;
+  --color-paper: #ffffff;
+  --color-mist: #f6f6f6;
+  --color-ink: #0c0c0d;
+  --color-night: #111112;
+  --color-grey: #5c5c63;
+  --color-rule: #d4d4d6;
+  --color-red: #d90a22;
+  --color-red-deep: #ad071b;
+  --font-sans: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html, body { overflow-x: clip; }
+  /* Text and spacing grow gently on wide screens: 16px up to 20px. */
+  html { scroll-behavior: smooth; font-size: clamp(100%, 0.5rem + 0.6vw, 125%); }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-weight: 700; letter-spacing: -0.025em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-paper); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; }
+  }
+}
+
+@layer components {
+  header { anchor-name: --header; }
+  /* Menus use the popover attribute: Escape and outside clicks close them without JavaScript. */
+  .menu-panel { position: absolute; inset: auto 0; top: 7.5rem; top: anchor(--header bottom, 7.5rem); width: 100%; max-width: none; max-height: 75vh; overflow-y: auto; border-inline: 0; }
+  /* Side margins follow the mockup: a share of the width, not a centred column. */
+  .frame { --edge: clamp(1.5rem, 5cqw, 8rem); container-type: inline-size; }
+  .edge-l { padding-left: var(--edge); }
+  .edge-r { padding-right: var(--edge); }
+  .edge-x { padding-inline: var(--edge); }
+  .kicker { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 500; text-transform: uppercase; }
+  .kicker::after { content: ""; width: 1.75rem; height: 1px; background: currentColor; opacity: 0.45; }
+  .link { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-weight: 600; font-size: 0.9375rem; }
+  .link svg { transition: transform 160ms ease-out; }
+  .link:hover svg { transform: translateX(4px); }
+  .btn { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding-inline: 1.5rem; background: var(--color-red); color: var(--color-paper); font-weight: 600; font-size: 0.9375rem; transition: background-color 160ms ease-out; }
+  .btn:hover { background: var(--color-red-deep); }
+  .btn:active { transform: translateY(1px); }
+  .nav-link { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; border-bottom: 2px solid transparent; font-size: 0.9375rem; }
+  .nav-link:hover, .nav-link[aria-current="page"], .nav-link[data-current] { border-color: var(--color-red); }
+}

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+export function getStaticPaths() {
+  return Object.entries({
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Service',
+  }).map(([page, name]) => ({ params: { page }, props: { name } }));
+}
+const { name } = Astro.props;
+---
+<Base title={`${name} | K-Soft design concept`}>
+  <section class="frame edge-x min-h-[55vh] py-20">
+    <h1 class="text-5xl">{name}</h1>
+    <p class="mt-5 max-w-md text-grey">This page is not part of the concept yet. The site does not publish this text in the concept yet.</p>
+    <a href="/" class="btn mt-8">Back to home</a>
+  </section>
+</Base>

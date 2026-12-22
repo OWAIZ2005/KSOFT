@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import logo from '../assets/logo.jpg';
+import { nav, email } from '../data.js';
+import '../styles/global.css';
+const { title } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Unofficial design concept for K-Soft. Not the company's website." />
+    <link rel="icon" href="/icon.png" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#main" class="btn sr-only focus:not-sr-only focus:!absolute focus:z-30">Skip to content</a>
+    <p class="on-dark bg-night px-6 py-1.5 text-center text-xs text-paper">Unofficial design concept. Not K-Soft's website.</p>
+    <header class="frame edge-l relative flex items-stretch justify-between bg-paper">
+      <a href="/" class="flex shrink-0 items-center py-5">
+        <Image src={logo} alt="K-Soft, a YBA Kanoo enterprise, home" width={180} densities={[1, 2]} loading="eager" />
+      </a>
+      <nav aria-label="Main" class="hidden items-center lg:flex">
+        <ul class="flex items-center gap-7 xl:gap-9">
+          {nav.map((item) => (
+            <li>
+              {item.menu ? (
+                <>
+                  <button type="button" popovertarget="solutions-menu" class="nav-link cursor-pointer" data-current={path.startsWith(item.href) ? '' : undefined}>{item.label} <Icon name="chevron" size={14} /></button>
+                  <div id="solutions-menu" popover class="menu-panel frame edge-x border-y border-rule bg-paper py-8 text-ink">
+                    <div class="grid grid-cols-4 gap-8">
+                      {item.menu.map((col) => (
+                        <div>
+                          <p class="border-b-2 border-ink pb-2 font-semibold">{col.group}</p>
+                          <ul class="mt-2">
+                            {col.links.map((c) => <li><a class="block py-2 text-sm hover:text-red" href={c.href}>{c.label}</a></li>)}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <a class="link mt-4" href={item.href}>All solutions <Icon name="arrow" /></a>
+                  </div>
+                </>
+              ) : (
+                <a class="nav-link" href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a href="/contact-us" class="btn hidden !px-8 lg:inline-flex xl:!pr-[max(2rem,var(--edge))]">Get in Touch <Icon name="arrow" /></a>
+      <button type="button" popovertarget="mobile-menu" class="flex min-h-16 cursor-pointer items-center bg-red px-6 text-paper lg:hidden" aria-label="Menu"><Icon name="menu" size={24} /></button>
+      <div id="mobile-menu" popover class="menu-panel border-y border-rule bg-paper px-6 py-3 text-ink lg:!hidden">
+        <nav aria-label="Mobile">
+          <ul>
+            {nav.map((i) => (
+              <li>
+                <a class="block py-3" href={i.href}>{i.label}</a>
+                {i.menu && i.menu.map((col) => (
+                  <div class="border-l border-rule pl-4">
+                    <p class="pt-2 text-sm font-semibold">{col.group}</p>
+                    <ul>{col.links.map((c) => <li><a class="block py-2 text-sm" href={c.href}>{c.label}</a></li>)}</ul>
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="frame edge-x bg-paper">
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-rule py-6 text-sm">
+        <p>© 2026 K-Soft. Concept design.</p>
+        <ul class="flex flex-wrap gap-x-6">
+          <li><a class="inline-block py-2 hover:underline" href="/careers">Careers</a></li>
+          <li><a class="inline-block py-2 hover:underline" href="/events">Events</a></li>
+          <li><a class="inline-block py-2 hover:underline" href="https://www.ksoftme.com/wp-content/uploads/2026/05/KSOFT-CORPORATE-PROFILE_lowres.pdf" rel="noopener noreferrer">Corporate Profile (PDF)</a></li>
+          <li><a class="inline-block py-2 hover:underline" href="/privacy">Privacy Policy</a></li>
+          <li><a class="inline-block py-2 hover:underline" href="/terms">Terms of Service</a></li>
+        </ul>
+        <ul class="flex gap-2">
+          <li><a class="grid size-11 place-items-center hover:text-red" href="https://www.linkedin.com/company/k-soft/" rel="noopener noreferrer" aria-label="K-Soft on LinkedIn"><Icon name="linkedin" size={20} /></a></li>
+          <li><a class="grid size-11 place-items-center hover:text-red" href="https://www.facebook.com/profile.php?id=61596204626774" rel="noopener noreferrer" aria-label="K-Soft on Facebook"><Icon name="facebook" size={20} /></a></li>
+          <li><a class="grid size-11 place-items-center hover:text-red" href="https://www.instagram.com/ksoftme/" rel="noopener noreferrer" aria-label="K-Soft on Instagram"><Icon name="instagram" size={20} /></a></li>
+          <li><a class="grid size-11 place-items-center hover:text-red" href={`mailto:${email}`} aria-label="Email K-Soft"><Icon name="mail" size={20} /></a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

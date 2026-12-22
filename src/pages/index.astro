@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import tower from '../assets/kanoo-tower-upscaled.jpg';
+import laptop from '../assets/laptop.avif';
+import f5 from '../assets/f5-gold.png';
+import ContactBand from '../components/ContactBand.astro';
+import { services, figures } from '../data.js';
+---
+<Base title="K-Soft | IT consultancy (design concept)">
+  <section class="frame grid lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)]">
+    <div class="edge-l py-12 pr-6 lg:py-14">
+      <div class="border-l border-rule pl-6">
+        <p class="kicker">Empowering innovation</p>
+        <h1 class="mt-5 max-w-[11em] text-[clamp(2.5rem,5.2vw,6rem)] leading-[1.04]">IT Consultancy for a Smarter Tomorrow</h1>
+        <p class="mt-6 max-w-md leading-relaxed text-grey">K-Soft, founded in 2002 in Dubai, draws on the 130-year legacy of its parent company to deliver innovative and reliable technology solutions.</p>
+        <a href="#about" class="link mt-5">Discover More <span class="text-red"><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+    <div class="relative min-h-80">
+      <Image src={tower} quality={90} alt="Kanoo Tower seen from the street" class="absolute inset-0 size-full object-cover grayscale" loading="eager" fetchpriority="high" />
+      <span class="absolute left-0 top-0 size-20 bg-red lg:size-28" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section id="partners" aria-label="F5 partnership" class="frame edge-x bg-mist py-7">
+    <div class="grid items-center gap-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:divide-x md:divide-rule">
+      <p class="text-2xl leading-tight md:pr-12 lg:text-3xl">We are now<br /><strong class="text-red">F5 Gold Partner!</strong></p>
+      <div class="md:flex md:justify-center"><Image src={f5} alt="F5 Unity+ Gold partner logo" width={260} densities={[1, 2]} class="mix-blend-multiply" /></div>
+      <a href="/partners" class="link md:pl-10">Learn More <span class="text-red"><Icon name="arrow" /></span></a>
+    </div>
+  </section>
+
+  <section id="about" class="frame grid lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)]">
+    <div class="on-dark edge-l bg-red py-14 pr-8 text-paper">
+      <p class="kicker">About K-Soft</p>
+      <h2 class="mt-4 max-w-md text-4xl leading-[1.08] lg:text-[2.75rem]">Always deliver more than expected.</h2>
+      <p class="mt-5 max-w-sm leading-relaxed">Committed to exceptional IT consulting that puts our customers' needs first, with technology solutions that align with your goals.</p>
+      <a href="/our-company" class="link mt-5">Our Company <Icon name="arrow" /></a>
+    </div>
+    <div id="solutions" class="edge-r flex items-center py-10 pl-6">
+    <ul class="grid w-full grid-cols-2 gap-px bg-rule sm:grid-cols-3">
+      {services.map((s) => (
+        <li id={s.id} class="scroll-mt-8 bg-paper target:bg-mist">
+          <a href={s.href} class="flex h-full min-h-40 flex-col items-center justify-center gap-4 px-3 text-center hover:bg-mist">
+            <Icon name={s.icon} size={44} />
+            <span class="max-w-36 leading-snug">{s.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    </div>
+  </section>
+
+  <section aria-label="K-Soft in numbers" class="frame grid lg:grid-cols-[minmax(0,57fr)_minmax(0,43fr)]">
+    <dl class="edge-l grid content-center gap-y-8 py-12 pr-6 sm:grid-cols-3">
+      {figures.map(([n, label]) => (
+        <div class="flex flex-col-reverse justify-end border-l border-rule px-5">
+          <dt class="mt-1">{label}</dt>
+          <dd class="text-5xl font-bold tracking-tight">{n}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="relative min-h-60">
+      <Image src={laptop} alt="Two people working together at a laptop" widths={[600, 900, 1200]} sizes="(min-width: 64rem) 43vw, 100vw" class="absolute inset-0 size-full object-cover grayscale" />
+      <span class="absolute bottom-6 right-0 size-16 bg-red" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>

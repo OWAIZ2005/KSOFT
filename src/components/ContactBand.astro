@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logoWhite from '../assets/logo-white.png';
+---
+<section id="contact" class="on-dark frame edge-x bg-night py-14 text-paper">
+  <div class="flex flex-wrap items-center justify-between gap-10">
+    <div>
+      <p class="kicker">Let's build together</p>
+      <h2 class="mt-4 max-w-lg text-4xl leading-[1.1] lg:text-[2.75rem]">Your Trusted IT Consultancy Partner</h2>
+      <p class="mt-4 max-w-md">Get in touch with us for innovative solutions tailored to your business needs.</p>
+      <a href="/contact-us" class="btn mt-6">Contact Us <Icon name="arrow" /></a>
+    </div>
+    <div class="flex items-center gap-6">
+      <Image src={logoWhite} alt="K-Soft" width={200} densities={[1, 2]} />
+      <p class="border-l border-paper/40 pl-6 text-sm uppercase leading-relaxed">Innovation<br />with expert IT</p>
+    </div>
+  </div>
+</section>

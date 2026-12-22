@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { reasons } from '../data.js';
+import pelican from '../assets/pelican.jpg';
+import lobby from '../assets/tower-lobby-upscaled.jpg';
+
+// From the content inventory of ksoftme.com. Confirm with K-Soft before reuse.
+const facts = [
+  ['2002', 'Founded in Dubai'],
+  ['130', 'Years of Kanoo Group experience'],
+  ['40', 'Years of the Kanoo IT organisation'],
+];
+const industries = ['Banking and Finance', 'Education', 'Government', 'Oil and Gas', 'Enterprises', 'Cargo and Logistics'];
+---
+<Base title="Our Company | K-Soft design concept">
+  <section class="frame grid lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)]">
+    <div class="edge-l py-12 pr-6 lg:py-14">
+      <div class="border-l border-rule pl-6">
+        <p class="kicker">Our company</p>
+        <h1 class="mt-5 max-w-[11em] text-[clamp(2.5rem,4.6vw,5rem)] leading-[1.05]">Security and IT, backed by the Kanoo Group</h1>
+        <p class="mt-6 max-w-md leading-relaxed text-grey">K-Soft is a cybersecurity and IT services company owned by the Yusuf Bin Ahmed Kanoo Group. We deliver projects for Kanoo companies and for clients across the region. As an IT consulting firm, we give expert advice and tailored technology to make businesses more efficient and effective.</p>
+      </div>
+    </div>
+    <div class="relative min-h-80">
+      <Image src={pelican} alt="Metal pelican sculpture in front of a white lattice screen" widths={[600, 900, 1024]} sizes="(min-width: 64rem) 46vw, 100vw" class="absolute inset-0 size-full object-cover grayscale" loading="eager" fetchpriority="high" />
+      <span class="absolute left-0 top-0 size-20 bg-red lg:size-28" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section aria-label="Company facts" class="frame edge-x bg-mist py-10">
+    <dl class="grid gap-y-8 sm:grid-cols-3">
+      {facts.map(([n, label]) => (
+        <div class="flex flex-col-reverse justify-end border-l border-rule px-5">
+          <dt class="mt-1">{label}</dt>
+          <dd class="text-5xl font-bold tracking-tight">{n}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="frame grid lg:grid-cols-2">
+    <div class="edge-l self-center py-14 pr-6">
+      <h2 class="max-w-[14em] text-[clamp(2.25rem,3.6vw,4.25rem)] leading-[1.08]">Across the Gulf, with operations in India.</h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-grey lg:text-xl">We serve customers in Bahrain, the United Arab Emirates and Saudi Arabia, supported by our operations in India. Our Bahrain office is in Kanoo Tower, in the Diplomatic Area.</p>
+    </div>
+    <div class="relative">
+      <Image src={lobby} alt="Lobby of Kanoo Tower" widths={[600, 900, 1200, 1600]} sizes="(min-width: 64rem) 50vw, 100vw" quality={90} class="aspect-[4/3] size-full object-cover brightness-95 contrast-110 grayscale" />
+      <p class="on-dark absolute bottom-0 left-0 bg-red px-6 py-4 text-paper"><strong class="block font-semibold">Kanoo Tower</strong><span class="text-sm">Diplomatic Area, Bahrain</span></p>
+    </div>
+  </section>
+
+  <section aria-label="Mission, vision and values" class="frame grid lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)]">
+    <div class="on-dark edge-l bg-red py-14 pr-8 text-paper">
+      <p class="kicker">Our mission</p>
+      <h2 class="mt-4 max-w-md text-4xl leading-[1.1]">Domain expertise with full customer satisfaction.</h2>
+    </div>
+    <div class="edge-r py-14 pl-6 lg:pl-12">
+      <p class="kicker">Our vision</p>
+      <p class="mt-4 max-w-xl text-2xl font-semibold leading-snug">To be the region's leading provider of application software and cybersecurity.</p>
+      <h2 class="kicker mt-10 !tracking-normal">Our values</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-px border-y border-rule bg-rule sm:grid-cols-4">
+        {['Customer focus', 'Ethics', 'Innovation', 'Collaboration'].map((v) => <li class="bg-paper py-5 pr-3 font-semibold sm:pl-3">{v}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="frame edge-x grid gap-8 border-b border-rule py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <h2 class="text-4xl lg:text-[2.75rem]">Who we serve</h2>
+    <ul class="grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-10">
+      {industries.map((name) => <li class="border-b border-rule py-5 text-2xl font-semibold tracking-tight">{name}</li>)}
+    </ul>
+  </section>
+
+  <section class="frame edge-x py-14">
+    <p class="kicker">Why K-Soft</p>
+    <h2 class="mt-4 text-4xl lg:text-[2.75rem]">Reasons to choose us</h2>
+    <ul class="mt-8 grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {reasons.map(([name, text]) => (
+        <li class="border-l border-rule px-5">
+          <h3 class="text-lg font-semibold">{name}</h3>
+          <p class="mt-2 leading-relaxed text-grey">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <ContactBand />
+</Base>
