@@ -82,11 +82,3 @@
     mask-composite: intersect;
   }
 }
-
-/* Team portraits: eased fade on the top and sides so no edge shows; faces stay clear. */
-.fade-portrait {
-  mask-image:
-    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.2) 3%, rgb(0 0 0 / 0.55) 7%, rgb(0 0 0 / 0.85) 12%, #000 18%),
-    linear-gradient(to right, transparent, rgb(0 0 0 / 0.12) 5%, rgb(0 0 0 / 0.4) 11%, rgb(0 0 0 / 0.75) 18%, #000 28%, #000 72%, rgb(0 0 0 / 0.75) 82%, rgb(0 0 0 / 0.4) 89%, rgb(0 0 0 / 0.12) 95%, transparent);
-  mask-composite: intersect;
-}
