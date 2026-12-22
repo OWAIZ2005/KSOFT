@@ -39,17 +39,17 @@ import { services, figures } from '../data.js';
       <p class="mt-5 max-w-sm leading-relaxed">Committed to exceptional IT consulting that puts our customers' needs first, with technology solutions that align with your goals.</p>
       <a href="/our-company" class="link mt-5">Our Company <Icon name="arrow" /></a>
     </div>
-    <div id="solutions" class="edge-r flex items-center py-10 pl-6">
-    <ul class="grid w-full grid-cols-2 gap-px bg-rule sm:grid-cols-3">
-      {services.map((s) => (
-        <li id={s.id} class="scroll-mt-8 bg-paper target:bg-mist">
-          <a href={s.href} class="flex h-full min-h-40 flex-col items-center justify-center gap-4 px-3 text-center hover:bg-mist">
-            <Icon name={s.icon} size={44} />
-            <span class="max-w-36 leading-snug">{s.name}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div id="solutions" class="edge-r flex items-center py-10 pl-6 lg:pl-12">
+      <ul class="w-full border-t-2 border-ink">
+        {services.map((s) => (
+          <li id={s.id} class="scroll-mt-8 border-b border-rule target:bg-mist">
+            <a href={s.href} class="group flex min-h-18 items-center justify-between gap-6 py-4 pr-2 text-2xl font-semibold tracking-tight transition-colors hover:text-red lg:text-3xl">
+              {s.name}
+              <span class="shrink-0 text-red transition-transform group-hover:translate-x-1"><Icon name="arrow" size={24} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
