@@ -33,6 +33,8 @@
   header { anchor-name: --header; }
   /* Menus use the popover attribute: Escape and outside clicks close them without JavaScript. */
   .menu-panel { position: absolute; inset: auto 0; top: 7.5rem; top: anchor(--header bottom, 7.5rem); width: 100%; max-width: none; max-height: 75vh; overflow-y: auto; border-inline: 0; }
+  /* Dims the page under the open menu; the header stays clear. */
+  .menu-mega { border-width: 1px 0 0; border-color: var(--color-rule); box-shadow: 0 100vmax 0 100vmax rgb(12 12 13 / 0.45); }
   /* Side margins follow the mockup: a share of the width, not a centred column. */
   .frame { --edge: clamp(1.5rem, 5cqw, 8rem); container-type: inline-size; }
   .edge-l { padding-left: var(--edge); }

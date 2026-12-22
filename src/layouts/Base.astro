@@ -31,18 +31,20 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
               {item.menu ? (
                 <>
                   <button type="button" popovertarget="solutions-menu" class="nav-link cursor-pointer" data-current={path.startsWith(item.href) ? '' : undefined}>{item.label} <Icon name="chevron" size={14} /></button>
-                  <div id="solutions-menu" popover class="menu-panel frame edge-x border-y border-rule bg-paper py-8 text-ink">
-                    <div class="grid grid-cols-4 gap-8">
+                  <div id="solutions-menu" popover class="menu-panel menu-mega frame bg-paper text-ink">
+                    <div class="edge-x grid grid-cols-4">
                       {item.menu.map((col) => (
-                        <div>
-                          <p class="border-b-2 border-ink pb-2 font-semibold">{col.group}</p>
-                          <ul class="mt-2">
-                            {col.links.map((c) => <li><a class="block py-2 text-sm hover:text-red" href={c.href}>{c.label}</a></li>)}
+                        <div class="border-l border-rule px-4 pb-6 pt-7 xl:px-6">
+                          <p class="pb-3 text-sm text-grey">{col.group}</p>
+                          <ul>
+                            {col.links.map((c) => (
+                              <li><a class="-mx-2 block px-2 py-2 font-semibold leading-snug hover:bg-mist hover:text-red aria-[current=page]:text-red" href={c.href} aria-current={c.href === path ? 'page' : undefined}>{c.label}</a></li>
+                            ))}
                           </ul>
                         </div>
                       ))}
                     </div>
-                    <a class="link mt-4" href={item.href}>All solutions <Icon name="arrow" /></a>
+                    <a class="on-dark edge-x flex min-h-14 items-center justify-between bg-red font-semibold text-paper hover:bg-red-deep focus-visible:!-outline-offset-4" href={item.href}>All solutions <Icon name="arrow" /></a>
                   </div>
                 </>
               ) : (
