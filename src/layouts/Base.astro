@@ -20,7 +20,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </head>
   <body>
     <a href="#main" class="btn sr-only focus:not-sr-only focus:!absolute focus:z-30">Skip to content</a>
-    <p class="on-dark bg-night px-6 py-1.5 text-center text-xs text-paper">Unofficial design concept. Not K-Soft's website.</p>
     <header class="frame edge-l relative flex items-stretch justify-between bg-paper">
       <a href="/" class="flex shrink-0 items-center py-5">
         <Image src={logo} alt="K-Soft, a YBA Kanoo enterprise, home" width={180} densities={[1, 2]} loading="eager" />
@@ -94,7 +93,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <main id="main"><slot /></main>
     <footer class="frame edge-x bg-paper">
       <div class="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-rule py-6 text-sm">
-        <p>© 2026 K-Soft. Concept design.</p>
+        <p>Design concept, not K-Soft's official website.</p>
         <ul class="flex flex-wrap gap-x-6">
           <li><a class="inline-block py-2 hover:underline" href="/careers">Careers</a></li>
           <li><a class="inline-block py-2 hover:underline" href="/events">Events</a></li>
