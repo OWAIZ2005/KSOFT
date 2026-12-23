@@ -110,3 +110,7 @@
     .menu-panel:popover-open { opacity: 0; translate: 0 -0.5rem; }
   }
 }
+
+/* Owner's choice: no visible scroll bars. Wheel, touch and keyboard scrolling still work. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
