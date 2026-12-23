@@ -15,7 +15,7 @@ const img = Object.fromEntries(Object.entries(files).map(([path, file]) => [path
 const logoWidth = (l) => Math.round(Math.min(280, (112 * l.width) / l.height));
 const related = (s.related ?? []).map((slug) => solutions.find((x) => x.slug === slug));
 ---
-<Base title={`${s.name} | K-Soft design concept`}>
+<Base title={`${s.name} | K-Soft`}>
   <section class="frame edge-x py-14">
     <p class="text-sm"><a class="inline-block py-2 hover:underline" href="/solutions">Solutions</a> <span class="text-grey">/ {s.group}</span></p>
     <p class="mt-4 text-xl text-grey">{s.tagline}</p>

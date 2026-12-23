@@ -1,6 +1,5 @@
-# K-Soft website redesign (unofficial concept)
+# K-Soft website redesign
 
-This is **not** K-Soft's website. It is an unofficial design concept, not made or approved by K-Soft.
 
 Logos, photos and text belong to K-Soft, its partners or their stock sources. They are not licensed for reuse.
 
